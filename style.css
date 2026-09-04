@@ -43,10 +43,10 @@ body {
 }
 
 .container {
-    width: 80%;
+    width: 90%;
     margin: 20px auto;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
@@ -54,11 +54,11 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
-    padding: 10px;
+    padding: 1px;
 }
 
 .image {
-    width: 300px;
+    width: 200px;
     height: auto;
     object-fit: cover;
     border-radius: 5px;
@@ -68,15 +68,17 @@ body {
     flex: 1;
 }
 
-.text h3 {
-    margin: 0;
-    font-size: 1.2em;
+.cardtext h3 {
+    margin: 3px 0;
 }
 
-.text p {
+.cardtext h4 {
+    margin: 10px 0;
+}
+
+.cardtext p {
     margin: 5px 0 0;
 }
-
 
  /* Style the tab */
  .tab {
@@ -162,3 +164,18 @@ body {
           width: 100%;
       }
   }
+
+  @media only screen and (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+#contacts .container {
+    gap: 0 !important;
+}
+
+#contacts .block {
+    margin: 0 !important;
+    padding: 0 !important;
+}
