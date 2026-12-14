@@ -189,11 +189,11 @@ main {
 /* ---------- Organizers ---------- */
 
 #contacts {
-    max-width: 1000px;
+    max-width: 760px;
 }
 
 .section-title {
-    margin: 0 0 2rem;
+    margin: 0 0 1.5rem;
     color: var(--muted);
     font-size: 0.8rem;
     font-weight: 600;
@@ -205,20 +205,20 @@ main {
 .container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 2.5rem;
+    gap: 1rem 1.5rem;
 }
 
 .block {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1rem;
 }
 
 .image {
     flex: none;
-    width: clamp(140px, 18vw, 200px);
+    width: clamp(120px, 14vw, 160px);
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: 6px;
 }
