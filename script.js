@@ -1,20 +1,23 @@
-function openTab(evt, cityName) {
-    // Declare all variables
-    var i, tabcontent, tablinks;
-  
-    // Get all elements with class="tabcontent" and hide them
-    tabcontent = document.getElementsByClassName("tabcontent");
-    for (i = 0; i < tabcontent.length; i++) {
-      tabcontent[i].style.display = "none";
+function openTab(evt, tabName) {
+    // Hide every tab panel and clear the active state from all buttons
+    var tabcontent = document.getElementsByClassName("tabcontent");
+    for (var i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
     }
-  
-    // Get all elements with class="tablinks" and remove the class "active"
-    tablinks = document.getElementsByClassName("tablinks");
-    for (i = 0; i < tablinks.length; i++) {
-      tablinks[i].className = tablinks[i].className.replace(" active", "");
+
+    var tablinks = document.getElementsByClassName("tablinks");
+    for (var j = 0; j < tablinks.length; j++) {
+        tablinks[j].classList.remove("active");
+        tablinks[j].setAttribute("aria-selected", "false");
     }
-  
-    // Show the current tab, and add an "active" class to the button that opened the tab
-    document.getElementById(cityName).style.display = "block";
-    evt.currentTarget.className += " active";
-  } 
+
+    // Show the selected panel and mark its button as active
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.classList.add("active");
+    evt.currentTarget.setAttribute("aria-selected", "true");
+}
+
+// Open the home tab once the page has loaded
+document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("defaultOpen").click();
+});
