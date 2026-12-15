@@ -1,0 +1,4 @@
+# Originalios nuotraukos laikomos lokaliai, svetainei naudojamos
+# optimizuotos kopijos iš photos/web/.
+/photos/*
+!/photos/web/

@@ -6,6 +6,7 @@
         <title>VUAK — Vilniaus Universiteto Astronomų Klubas</title>
         <meta name="description" content="Vilniaus Universiteto Astronomų Klubo svetainė.">
         <link rel="stylesheet" href="style.css">
+        <script src="photos-data.js" defer></script>
         <script src="script.js" defer></script>
     </head>
     <body>
@@ -24,6 +25,8 @@
                 <button class="tablinks" type="button" role="tab" aria-selected="true" aria-controls="home" onclick="openTab(event, 'home')" id="defaultOpen">Pradžia</button>
                 <button class="tablinks" type="button" role="tab" aria-selected="false" aria-controls="contacts" id="contacts-tab" onclick="openTab(event, 'contacts')">Komanda</button>
                 <button class="tablinks" type="button" role="tab" aria-selected="false" aria-controls="about" id="about-tab" onclick="openTab(event, 'about')">Apie mus</button>
+                <button class="tablinks" type="button" role="tab" aria-selected="false" aria-controls="photos" id="photos-tab" onclick="openTab(event, 'photos')">Nuotraukos</button>
+
             </nav>
         </div>
 
@@ -122,6 +125,9 @@
                         </div>
                     </article>
                 </div>
+            </section>
+            <section id="photos" class="tabcontent" role="tabpanel" aria-labelledby="photos-tab">
+                <div class="gallery" id="gallery"></div>
             </section>
         </main>
 
