@@ -142,8 +142,6 @@ img {
 
 .tab button.active {
     color: var(--text);
-    background: rgba(47, 125, 90, 0.18);
-    border-radius: 6px 6px 0 0;
 }
 
 .tab button.active::after {
