@@ -9,21 +9,23 @@
         <script src="script.js" defer></script>
     </head>
     <body>
-        <header class="site-header">
-            <div class="brand">
-                <img src="logo2cropped.png" alt="VUAK logotipas" class="logo">
-                <h1 class="title">
-                    <span class="title-top">Vilniaus Universiteto</span>
-                    <span class="title-bottom">Astronomų Klubas</span>
-                </h1>
-            </div>
-        </header>
+        <div class="topbar">
+            <header class="site-header">
+                <div class="brand">
+                    <img src="logo2cropped.png" alt="VUAK logotipas" class="logo">
+                    <h1 class="title">
+                        <span class="title-top">Vilniaus Universiteto</span>
+                        <span class="title-bottom">Astronomų Klubas</span>
+                    </h1>
+                </div>
+            </header>
 
-        <nav class="tab" role="tablist" aria-label="Pagrindinė navigacija">
-            <button class="tablinks" type="button" role="tab" aria-selected="true" aria-controls="home" onclick="openTab(event, 'home')" id="defaultOpen">Pradžia</button>
-            <button class="tablinks" type="button" role="tab" aria-selected="false" aria-controls="contacts" id="contacts-tab" onclick="openTab(event, 'contacts')">Komanda</button>
-            <button class="tablinks" type="button" role="tab" aria-selected="false" aria-controls="about" id="about-tab" onclick="openTab(event, 'about')">Apie mus</button>
-        </nav>
+            <nav class="tab" role="tablist" aria-label="Pagrindinė navigacija">
+                <button class="tablinks" type="button" role="tab" aria-selected="true" aria-controls="home" onclick="openTab(event, 'home')" id="defaultOpen">Pradžia</button>
+                <button class="tablinks" type="button" role="tab" aria-selected="false" aria-controls="contacts" id="contacts-tab" onclick="openTab(event, 'contacts')">Komanda</button>
+                <button class="tablinks" type="button" role="tab" aria-selected="false" aria-controls="about" id="about-tab" onclick="openTab(event, 'about')">Apie mus</button>
+            </nav>
+        </div>
 
         <main>
             <section id="home" class="tabcontent" role="tabpanel" aria-labelledby="defaultOpen">
