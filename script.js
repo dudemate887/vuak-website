@@ -55,6 +55,7 @@ function arrangePhotos(photos) {
 }
 
 var galleryWidth = 0;
+var photoDataLoaded = false;
 
 function layoutGallery(force) {
     var gallery = document.getElementById("gallery");
@@ -65,7 +66,8 @@ function layoutGallery(force) {
     var photos = window.VUAK_PHOTOS || [];
 
     if (photos.length === 0) {
-        gallery.innerHTML = '<p class="gallery-empty">Nuotraukų kol kas nėra.</p>';
+        // Kol sąrašas dar neįkeltas, neparodome klaidingo pranešimo.
+        gallery.innerHTML = photoDataLoaded ? '<p class="gallery-empty">Nuotraukų kol kas nėra.</p>' : "";
         gallery.style.height = "";
         galleryWidth = 0;
         return;
@@ -145,6 +147,29 @@ window.addEventListener("resize", function () {
     }, 150);
 });
 
+// Nuotraukų sąrašą įkeliame su unikaliu adresu, kad naršyklė
+// neparodytų pasenusio sąrašo po naujų nuotraukų įkėlimo.
+function loadPhotoData() {
+    var script = document.createElement("script");
+    script.src = "photos-data.js?v=" + Date.now();
+    script.async = true;
+    script.onload = function () {
+        photoDataLoaded = true;
+        var photos = document.getElementById("photos");
+        if (photos && photos.style.display === "block") {
+            layoutGallery(true);
+        }
+    };
+    script.onerror = function () {
+        photoDataLoaded = true;
+        var photos = document.getElementById("photos");
+        if (photos && photos.style.display === "block") {
+            layoutGallery(true);
+        }
+    };
+    document.head.appendChild(script);
+}
+
 // Kai atsiranda / dingsta slinkties juosta, pasikeičia galerijos plotis –
 // tokiu atveju išdėstome nuotraukas iš naujo.
 if (window.ResizeObserver) {
@@ -159,4 +184,5 @@ if (window.ResizeObserver) {
 // Open the home tab once the page has loaded
 document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("defaultOpen").click();
+    loadPhotoData();
 });

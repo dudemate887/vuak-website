@@ -16,3 +16,23 @@ Skriptas originalus palieka `photos/`, o svetainei skirtas kopijas įrašo į
 jos tik sumažinamos iki 2000 px ir pasukamos pagal EXIF orientaciją.
 
 Reikia [ImageMagick](https://imagemagick.org/) (`convert` ir `identify`).
+
+## GitHub Pages
+
+Svetainė publikuojama iš `master` šakos. Pridėję nuotraukų, paleiskite:
+
+```sh
+./build-photos.sh
+git add -A
+git commit -m "atnaujintos nuotraukos"
+git push
+```
+
+GitHub Pages atsinaujina po maždaug minutės. Jei naršyklė vis dar rodo seną
+versiją, padarykite hard refresh (`Ctrl+Shift+R` arba `Cmd+Shift+R`) – GitHub
+Pages failus talpina podėlyje iki 10 minučių.
+
+Nuotraukų sąrašas (`photos-data.js`) įkeliamas su unikaliu adresu, todėl naujos
+nuotraukos atsiras be papildomų veiksmų. Po `style.css` ar `script.js` pakeitimų
+pakelkite `?v=` numerį `index.html` faile (pvz., `style.css?v=3`), kad
+naršyklės neimtų senos versijos.
